@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaludYa - Dermatólogos Especializados</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+/* ── AUTH ── */
+#authView{
+  min-height:100vh;
+  background:linear-gradient(135deg,#eef4fc,#dbeafe);
+  display:flex;justify-content:center;align-items:center;padding:20px;
+}
+.wrapper{width:100%;max-width:450px;}
+.logo-area{text-align:center;margin-bottom:25px;}
+.logo-circle{width:90px;height:90px;margin:0 auto 15px;border-radius:50%;background:#60a5fa;display:flex;justify-content:center;align-items:center;font-size:40px;box-shadow:0 8px 25px rgba(96,165,250,.3);}
+.logo-title{color:#1e293b;font-size:32px;margin-bottom:5px;}
+.logo-sub{color:#64748b;font-size:14px;}
+.card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.card-title{color:#1e293b;margin-bottom:8px;}
+.card-subtitle{color:#64748b;margin-bottom:25px;font-size:14px;}
+.field{margin-bottom:18px;}
+.field label{display:block;margin-bottom:6px;color:#374151;font-weight:600;}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;outline:none;transition:.3s;font-size:14px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.2);}
+.field textarea{resize:vertical;min-height:70px;}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#60a5fa;color:white;font-size:15px;font-weight:600;cursor:pointer;transition:.3s;}
+.btn:hover{background:#3b82f6;}
+.btn-sm{padding:8px 16px;font-size:13px;width:auto;border-radius:8px;}
+.btn-danger{background:#fee2e2;color:#dc2626;}
+.btn-danger:hover{background:#fecaca;}
+.btn-green{background:#22c55e;}
+.btn-green:hover{background:#16a34a;}
+.btn-purple{background:#a855f7;}
+.btn-purple:hover{background:#9333ea;}
+.btn-orange{background:#f59e0b;}
+.btn-orange:hover{background:#d97706;}
+.links{display:flex;justify-content:space-between;margin-top:18px;}
+.links a{color:#3b82f6;text-decoration:none;font-size:14px;cursor:pointer;}
+.links a:hover{text-decoration:underline;}
+.msg{margin-top:15px;padding:10px;border-radius:8px;text-align:center;font-size:14px;}
+.error{background:#fee2e2;color:#dc2626;}
+.success{background:#dcfce7;color:#16a34a;}
+.hidden{display:none!important;}
+.footer-auth{text-align:center;margin-top:20px;color:#64748b;font-size:13px;}
+
+/* ── DASHBOARD ── */
+#dashView{display:none;background:#eef4fc;min-height:100vh;}
+.header{height:70px;background:white;display:flex;justify-content:space-between;align-items:center;padding:0 30px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;}
+.logo-h{display:flex;align-items:center;gap:10px;color:#60a5fa;font-weight:700;font-size:20px;}
+.nav-tabs{display:flex;gap:5px;}
+.nav-tab{padding:8px 16px;border-radius:10px;border:none;background:transparent;color:#6b7280;cursor:pointer;font-size:14px;font-weight:500;transition:.2s;}
+.nav-tab.active,.nav-tab:hover{background:#dbeafe;color:#3b82f6;}
+.user-area{display:flex;align-items:center;gap:15px;}
+.container{padding:30px;}
+.fecha{color:#94a3b8;margin:8px 0 25px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:25px;}
+.stat-card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.05);}
+.icon{width:50px;height:50px;border-radius:12px;display:flex;justify-content:center;align-items:center;margin-bottom:15px;font-size:20px;}
+.blue{background:#dbeafe;color:#3b82f6;}
+.green{background:#dcfce7;color:#22c55e;}
+.purple{background:#f3e8ff;color:#a855f7;}
+.orange{background:#ffedd5;color:#f59e0b;}
+.red-bg{background:#fee2e2;color:#dc2626;}
+.number{font-size:28px;font-weight:700;color:#1e293b;}
+.label{color:#6b7280;font-size:14px;}
+.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+.panel{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.05);}
+.panel-header{padding:20px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;}
+.panel-body{padding:20px;}
+.patient{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #f3f4f6;}
+.patient:last-child{border-bottom:none;}
+.status{padding:5px 12px;border-radius:20px;font-size:12px;}
+.pending{background:#fef3c7;color:#b45309;}
+.in-progress{background:#dbeafe;color:#2563eb;}
+.done{background:#dcfce7;color:#16a34a;}
+.cancelled{background:#fee2e2;color:#dc2626;}
+.action-btn{width:100%;border:none;padding:14px;margin-bottom:10px;border-radius:10px;color:white;cursor:pointer;text-align:left;font-size:14px;transition:.2s;}
+.action-btn:last-child{margin-bottom:0;}
+.action-btn:hover{opacity:.9;}
+
+/* ── CITAS ── */
+#citasView{display:none;}
+.page-header{margin-bottom:25px;}
+.page-header h2{color:#1e293b;font-size:22px;}
+.page-header p{color:#64748b;font-size:14px;margin-top:4px;}
+.citas-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-panel{background:white;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.05);overflow:hidden;}
+.cita-item{background:white;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-left:4px solid #60a5fa;}
+.cita-item.pendiente{border-left-color:#f59e0b;}
+.cita-item.en-curso{border-left-color:#3b82f6;}
+.cita-item.completada{border-left-color:#22c55e;}
+.cita-item.cancelada{border-left-color:#dc2626;}
+.cita-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.cita-name{font-weight:600;color:#1e293b;}
+.cita-detail{font-size:13px;color:#6b7280;margin:3px 0;}
+.cita-actions{display:flex;gap:8px;margin-top:10px;}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.empty-state{text-align:center;padding:40px;color:#94a3b8;}
+.empty-state i{font-size:40px;margin-bottom:10px;display:block;}
+
+/* ── PACIENTES ── */
+#pacientesView{display:none;}
+.paciente-item{display:flex;justify-content:space-between;align-items:center;padding:16px;background:white;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.paciente-info strong{display:block;color:#1e293b;}
+.paciente-info small{color:#6b7280;font-size:13px;}
+.search-bar{display:flex;gap:10px;margin-bottom:20px;}
+.search-bar input{flex:1;padding:12px;border:1px solid #d1d5db;border-radius:10px;outline:none;font-size:14px;}
+.search-bar input:focus{border-color:#60a5fa;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;justify-content:center;align-items:center;z-index:999;padding:20px;}
+.modal{background:white;border-radius:20px;padding:30px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+.modal h3{margin-bottom:20px;color:#1e293b;}
+.modal-actions{display:flex;gap:10px;margin-top:20px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .stats{grid-template-columns:1fr 1fr;}
+  .grid-2{grid-template-columns:1fr;}
+  .citas-grid{grid-template-columns:1fr;}
+  .nav-tabs{display:none;}
+}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr;}
+  .header{flex-wrap:wrap;height:auto;padding:15px;gap:10px;}
+  .container{padding:15px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ AUTH ══════════════ -->
+<div id="authView">
+<div class="wrapper">
+  <div class="logo-area">
+    <div class="logo-circle">❤️</div>
+    <h1 class="logo-title">SaludYa</h1>
+    <p class="logo-sub">Dermatólogos Especializados</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card" id="loginCard">
+    <h2 class="card-title">Iniciar Sesión</h2>
+    <p class="card-subtitle">Accede a tu cuenta</p>
+    <div class="field"><label>Correo Electrónico</label><input type="email" id="loginEmail" placeholder="correo@ejemplo.com"></div>
+    <div class="field"><label>Contraseña</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+    <button class="btn" onclick="login()">Ingresar</button>
+    <p class="msg hidden" id="errorLogin"></p>
+    <div class="links">
+      <a onclick="mostrar('registerCard')">Crear cuenta</a>
+      <a onclick="mostrar('recoverCard')">Recuperar contraseña</a>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <div class="card hidden" id="registerCard">
+    <h2 class="card-title">Crear Cuenta</h2>
+    <p class="card-subtitle">Registra tus datos para acceder al sistema</p>
+    <div class="field"><label>Nombre Completo</label><input type="text" id="regNombre" placeholder="Juan Pérez"></div>
+    <div class="field"><label>Teléfono</label><input type="text" id="regTelefono" placeholder="3001234567"></div>
+    <div class="field"><label>Correo Electrónico</label><input type="email" id="regEmail" placeholder="correo@ejemplo.com"></div>
+    <div class="field"><label>Contraseña</label><input type="password" id="regPassword" placeholder="Mínimo 6 caracteres"></div>
+    <button class="btn" onclick="registrar()">Crear Cuenta</button>
+    <p class="msg hidden" id="msgReg"></p>
+    <div class="links"><a onclick="mostrar('loginCard')">← Volver al inicio</a></div>
+  </div>
+
+  <!-- RECUPERAR -->
+  <div class="card hidden" id="recoverCard">
+    <h2 class="card-title">Recuperar Contraseña</h2>
+    <p class="card-subtitle">Ingresa tu correo registrado</p>
+    <div class="field"><label>Correo Electrónico</label><input type="email" id="recoverEmail" placeholder="correo@ejemplo.com"></div>
+    <button class="btn" onclick="recuperar()">Recuperar</button>
+    <p class="msg hidden" id="msgRecover"></p>
+    <div class="links"><a onclick="mostrar('loginCard')">← Volver al inicio</a></div>
+  </div>
+
+  <div class="footer-auth">© 2025 SaludYa - Sistema de Gestión Dermatológica</div>
+</div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="dashView">
+
+  <header class="header">
+    <div class="logo-h"><i class="fa-solid fa-heart-pulse"></i> SaludYa</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('inicio')"><i class="fa-solid fa-house"></i> Inicio</button>
+      <button class="nav-tab" onclick="showSection('citas')"><i class="fa-solid fa-calendar-check"></i> Citas</button>
+      <button class="nav-tab" onclick="showSection('pacientes')"><i class="fa-solid fa-users"></i> Pacientes</button>
+    </div>
+    <div class="user-area">
+      <span id="nombreUsuario" style="color:#374151;font-weight:500;"></span>
+      <button class="btn btn-sm btn-danger" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- INICIO -->
+    <div id="inicioView">
+      <h1 style="color:#1e293b;">Panel de Control</h1>
+      <p style="color:#6b7280;">Bienvenido al sistema de gestión médica</p>
+      <p class="fecha" id="fechaActual"></p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="icon blue"><i class="fa-solid fa-users"></i></div>
+          <div class="number" id="statPacientes">0</div>
+          <div class="label">Usuarios Registrados</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon green"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="number" id="statCitas">0</div>
+          <div class="label">Citas Programadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon orange"><i class="fa-solid fa-clock"></i></div>
+          <div class="number" id="statPendientes">0</div>
+          <div class="label">Citas Pendientes</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon purple"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="number">98%</div>
+          <div class="label">Disponibilidad</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Próximas Citas</h3>
+            <button class="btn btn-sm" onclick="showSection('citas')">Ver todas</button>
+          </div>
+          <div class="panel-body" id="proximasCitas">
+            <div class="empty-state"><i class="fa-regular fa-calendar"></i>No hay citas programadas</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Acciones Rápidas</h3></div>
+          <div class="panel-body">
+            <button class="action-btn" style="background:#60a5fa;" onclick="abrirModalCita()"><i class="fa-solid fa-calendar-plus"></i> Nueva Cita</button>
+            <button class="action-btn" style="background:#22c55e;" onclick="showSection('pacientes')"><i class="fa-solid fa-users"></i> Ver Pacientes</button>
+            <button class="action-btn" style="background:#a855f7;" onclick="showSection('citas')"><i class="fa-solid fa-calendar-check"></i> Gestionar Citas</button>
+            <button class="action-btn" style="background:#f59e0b;" onclick="exportarCitas()"><i class="fa-solid fa-file-export"></i> Exportar Reporte</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CITAS -->
+    <div id="citasView">
+      <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <h2>Gestión de Citas</h2>
+          <p>Agenda y administra las citas médicas</p>
+        </div>
+        <button class="btn btn-sm" onclick="abrirModalCita()" style="white-space:nowrap;">
+          <i class="fa-solid fa-plus"></i> Nueva Cita
+        </button>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+        <button class="btn btn-sm" style="background:#f1f5f9;color:#374151;" onclick="filtrarCitas('todas')">Todas</button>
+        <button class="btn btn-sm" style="background:#fef3c7;color:#b45309;" onclick="filtrarCitas('Pendiente')">Pendientes</button>
+        <button class="btn btn-sm" style="background:#dbeafe;color:#2563eb;" onclick="filtrarCitas('En Curso')">En Curso</button>
+        <button class="btn btn-sm" style="background:#dcfce7;color:#16a34a;" onclick="filtrarCitas('Completada')">Completadas</button>
+        <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;" onclick="filtrarCitas('Cancelada')">Canceladas</button>
+      </div>
+
+      <div id="listaCitas">
+        <div class="empty-state panel" style="padding:40px;">
+          <i class="fa-regular fa-calendar" style="font-size:40px;color:#94a3b8;display:block;margin-bottom:10px;"></i>
+          <p style="color:#94a3b8;">No hay citas registradas. ¡Agenda la primera!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PACIENTES -->
+    <div id="pacientesView">
+      <div class="page-header">
+        <h2>Pacientes Registrados</h2>
+        <p>Usuarios registrados en el sistema</p>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchPaciente" placeholder="Buscar por nombre o correo..." oninput="buscarPaciente()">
+      </div>
+      <div id="listaPacientes"></div>
+    </div>
+
+  </div><!-- /container -->
+</div><!-- /dashView -->
+
+<!-- ══════════════ MODAL CITA ══════════════ -->
+<div class="modal-overlay hidden" id="modalCita">
+  <div class="modal">
+    <h3 id="modalTitle">📅 Agendar Nueva Cita</h3>
+    <input type="hidden" id="editCitaId">
+
+    <div class="field">
+      <label>Paciente *</label>
+      <input type="text" id="citaPaciente" placeholder="Nombre completo del paciente">
+    </div>
+    <div class="field">
+      <label>Motivo de Consulta *</label>
+      <input type="text" id="citaMotivo" placeholder="Ej: Control dermatológico, Acné, Psoriasis...">
+    </div>
+    <div class="field">
+      <label>Fecha *</label>
+      <input type="date" id="citaFecha">
+    </div>
+    <div class="field">
+      <label>Hora *</label>
+      <input type="time" id="citaHora">
+    </div>
+    <div class="field">
+      <label>Médico</label>
+      <select id="citaMedico">
+        <option value="">Seleccionar médico</option>
+        <option>Dr. Andrés García</option>
+        <option>Dra. Marcela Torres</option>
+        <option>Dr. Felipe Ruiz</option>
+        <option>Dra. Claudia Mora</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Estado</label>
+      <select id="citaEstado">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En Curso">En Curso</option>
+        <option value="Completada">Completada</option>
+        <option value="Cancelada">Cancelada</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Notas adicionales</label>
+      <textarea id="citaNotas" placeholder="Observaciones, alergias, tratamientos previos..."></textarea>
+    </div>
+
+    <p class="msg hidden" id="msgCita"></p>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="guardarCita()"><i class="fa-solid fa-save"></i> Guardar Cita</button>
+      <button class="btn btn-danger btn-sm" onclick="cerrarModal()" style="width:auto;padding:13px 20px;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STORAGE ──
+const get = k => JSON.parse(localStorage.getItem(k)) || (k==='citas'?[]:{});
+const set = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+// ── AUTH HELPERS ──
+function mostrar(id){
+  ['loginCard','registerCard','recoverCard'].forEach(c=>{
+    document.getElementById(c).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  ['errorLogin','msgReg','msgRecover'].forEach(m=>{
+    const el=document.getElementById(m);
+    if(el){el.className='msg hidden';el.innerText='';}
+  });
+}
+
+function showMsg(id, tipo, txt){
+  const el=document.getElementById(id);
+  el.className='msg '+tipo;
+  el.innerText=txt;
+}
+
+function registrar(){
+  const nombre=document.getElementById('regNombre').value.trim();
+  const telefono=document.getElementById('regTelefono').value.trim();
+  const email=document.getElementById('regEmail').value.trim().toLowerCase();
+  const password=document.getElementById('regPassword').value;
+  if(!nombre||!telefono||!email||!password){showMsg('msgReg','error','Completa todos los campos');return;}
+  if(password.length<6){showMsg('msgReg','error','La contraseña debe tener mínimo 6 caracteres');return;}
+  let usuarios=get('usuarios')||[];
+  if(!Array.isArray(usuarios))usuarios=[];
+  if(usuarios.find(u=>u.email===email)){showMsg('msgReg','error','Este correo ya está registrado');return;}
+  usuarios.push({nombre,telefono,email,password});
+  set('usuarios',usuarios);
+  showMsg('msgReg','success','✅ Cuenta creada correctamente');
+  ['regNombre','regTelefono','regEmail','regPassword'].forEach(id=>document.getElementById(id).value='');
+  setTimeout(()=>mostrar('loginCard'),1500);
+}
+
+function login(){
+  const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password=document.getElementById('loginPassword').value;
+  let usuarios=get('usuarios')||[];
+  if(!Array.isArray(usuarios))usuarios=[];
+  const usuario=usuarios.find(u=>u.email===email&&u.password===password);
+  if(!usuario){showMsg('errorLogin','error','Correo o contraseña incorrectos');return;}
+  set('usuarioActivo',usuario);
+  showMsg('errorLogin','success','Bienvenido '+usuario.nombre);
+  setTimeout(()=>iniciarDash(usuario),900);
+}
+
+function recuperar(){
+  const email=document.getElementById('recoverEmail').value.trim().toLowerCase();
+  let usuarios=get('usuarios')||[];
+  if(!Array.isArray(usuarios))usuarios=[];
+  const u=usuarios.find(u=>u.email===email);
+  if(!u){showMsg('msgRecover','error','Correo no encontrado');return;}
+  showMsg('msgRecover','success','Tu contraseña es: '+u.password);
+}
+
+// ── DASHBOARD ──
+function iniciarDash(usuario){
+  document.getElementById('authView').style.display='none';
+  document.getElementById('dashView').style.display='block';
+  document.getElementById('nombreUsuario').innerHTML='👨‍⚕️ '+usuario.nombre;
+  const fecha=new Date();
+  document.getElementById('fechaActual').innerText=fecha.toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  showSection('inicio');
+  actualizarStats();
+}
+
+function cerrarSesion(){
+  localStorage.removeItem('usuarioActivo');
+  document.getElementById('dashView').style.display='none';
+  document.getElementById('authView').style.display='flex';
+  mostrar('loginCard');
+  document.getElementById('loginEmail').value='';
+  document.getElementById('loginPassword').value='';
+}
+
+function showSection(sec){
+  ['inicioView','citasView','pacientesView'].forEach(v=>document.getElementById(v).style.display='none');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(sec+'View').style.display='block';
+  const tabs={inicio:0,citas:1,pacientes:2};
+  document.querySelectorAll('.nav-tab')[tabs[sec]]?.classList.add('active');
+  if(sec==='inicio'){renderProximas();actualizarStats();}
+  if(sec==='citas'){renderCitas();}
+  if(sec==='pacientes'){renderPacientes();}
+}
+
+function actualizarStats(){
+  let usuarios=get('usuarios')||[];
+  if(!Array.isArray(usuarios))usuarios=[];
+  const citas=get('citas');
+  const pendientes=citas.filter(c=>c.estado==='Pendiente'||c.estado==='En Curso').length;
+  document.getElementById('statPacientes').innerText=usuarios.length;
+  document.getElementById('statCitas').innerText=citas.length;
+  document.getElementById('statPendientes').innerText=pendientes;
+}
+
+// ── CITAS ──
+function abrirModalCita(id=null){
+  document.getElementById('modalCita').classList.remove('hidden');
+  document.getElementById('msgCita').className='msg hidden';
+  const hoy=new Date().toISOString().split('T')[0];
+
+  if(id!==null){
+    const citas=get('citas');
+    const c=citas[id];
+    document.getElementById('modalTitle').innerText='✏️ Editar Cita';
+    document.getElementById('editCitaId').value=id;
+    document.getElementById('citaPaciente').value=c.paciente;
+    document.getElementById('citaMotivo').value=c.motivo;
+    document.getElementById('citaFecha').value=c.fecha;
+    document.getElementById('citaHora').value=c.hora;
+    document.getElementById('citaMedico').value=c.medico;
+    document.getElementById('citaEstado').value=c.estado;
+    document.getElementById('citaNotas').value=c.notas||'';
+  } else {
+    document.getElementById('modalTitle').innerText='📅 Agendar Nueva Cita';
+    document.getElementById('editCitaId').value='';
+    document.getElementById('citaPaciente').value='';
+    document.getElementById('citaMotivo').value='';
+    document.getElementById('citaFecha').value=hoy;
+    document.getElementById('citaHora').value='08:00';
+    document.getElementById('citaMedico').value='';
+    document.getElementById('citaEstado').value='Pendiente';
+    document.getElementById('citaNotas').value='';
+  }
+}
+
+function cerrarModal(){
+  document.getElementById('modalCita').classList.add('hidden');
+}
+
+function guardarCita(){
+  const paciente=document.getElementById('citaPaciente').value.trim();
+  const motivo=document.getElementById('citaMotivo').value.trim();
+  const fecha=document.getElementById('citaFecha').value;
+  const hora=document.getElementById('citaHora').value;
+  const medico=document.getElementById('citaMedico').value;
+  const estado=document.getElementById('citaEstado').value;
+  const notas=document.getElementById('citaNotas').value.trim();
+  const editId=document.getElementById('editCitaId').value;
+
+  if(!paciente||!motivo||!fecha||!hora){
+    showMsg('msgCita','error','Completa los campos obligatorios (*)');
+    return;
+  }
+
+  let citas=get('citas');
+  const nueva={paciente,motivo,fecha,hora,medico,estado,notas,creada:new Date().toISOString()};
+
+  if(editId!==''){
+    citas[parseInt(editId)]=nueva;
+  } else {
+    citas.push(nueva);
+  }
+
+  set('citas',citas);
+  showMsg('msgCita','success','✅ Cita guardada correctamente');
+  setTimeout(()=>{
+    cerrarModal();
+    actualizarStats();
+    renderProximas();
+    if(document.getElementById('citasView').style.display!=='none') renderCitas();
+  },800);
+}
+
+function eliminarCita(id){
+  if(!confirm('¿Eliminar esta cita?')) return;
+  let citas=get('citas');
+  citas.splice(id,1);
+  set('citas',citas);
+  actualizarStats();
+  renderCitas();
+  renderProximas();
+}
+
+function cambiarEstado(id, estado){
+  let citas=get('citas');
+  citas[id].estado=estado;
+  set('citas',citas);
+  actualizarStats();
+  renderCitas();
+  renderProximas();
+}
+
+let filtroActual='todas';
+function filtrarCitas(f){filtroActual=f;renderCitas();}
+
+function renderCitas(){
+  const citas=get('citas');
+  const lista=document.getElementById('listaCitas');
+  const filtradas=filtroActual==='todas'?citas:citas.filter(c=>c.estado===filtroActual);
+
+  if(!filtradas.length){
+    lista.innerHTML=`<div class="empty-state panel" style="padding:40px;"><i class="fa-regular fa-calendar" style="font-size:40px;color:#94a3b8;display:block;margin-bottom:10px;"></i><p style="color:#94a3b8;">No hay citas en esta categoría</p></div>`;
+    return;
+  }
+
+  // Ordenar por fecha y hora
+  const indices=citas.map((c,i)=>({...c,_idx:i})).filter(c=>filtroActual==='todas'||c.estado===filtroActual);
+  indices.sort((a,b)=>(a.fecha+a.hora)<(b.fecha+b.hora)?-1:1);
+
+  lista.innerHTML=indices.map(c=>{
+    const cls=c.estado==='Pendiente'?'pendiente':c.estado==='En Curso'?'en-curso':c.estado==='Completada'?'completada':'cancelada';
+    const badgeCls=c.estado==='Pendiente'?'pending':c.estado==='En Curso'?'in-progress':c.estado==='Completada'?'done':'cancelled';
+    const fechaFmt=c.fecha?new Date(c.fecha+'T12:00').toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
+    return `
+    <div class="cita-item ${cls}">
+      <div class="cita-header">
+        <div>
+          <div class="cita-name">${c.paciente}</div>
+          <div class="cita-detail"><i class="fa-solid fa-stethoscope" style="width:16px;"></i> ${c.motivo}</div>
+          <div class="cita-detail"><i class="fa-regular fa-calendar" style="width:16px;"></i> ${fechaFmt} — ${c.hora}</div>
+          ${c.medico?`<div class="cita-detail"><i class="fa-solid fa-user-doctor" style="width:16px;"></i> ${c.medico}</div>`:''}
+          ${c.notas?`<div class="cita-detail" style="font-style:italic;margin-top:4px;"><i class="fa-regular fa-note-sticky" style="width:16px;"></i> ${c.notas}</div>`:''}
+        </div>
+        <span class="badge status ${badgeCls}">${c.estado}</span>
+      </div>
+      <div class="cita-actions">
+        <button class="btn btn-sm" onclick="abrirModalCita(${c._idx})" style="background:#f1f5f9;color:#374151;padding:6px 12px;"><i class="fa-solid fa-pen"></i></button>
+        ${c.estado==='Pendiente'?`<button class="btn btn-sm" onclick="cambiarEstado(${c._idx},'En Curso')" style="background:#dbeafe;color:#2563eb;padding:6px 12px;">En Curso</button>`:''}
+        ${c.estado==='En Curso'?`<button class="btn btn-sm btn-green" onclick="cambiarEstado(${c._idx},'Completada')" style="padding:6px 12px;">Completar</button>`:''}
+        ${c.estado!=='Cancelada'&&c.estado!=='Completada'?`<button class="btn btn-sm" onclick="cambiarEstado(${c._idx},'Cancelada')" style="background:#fee2e2;color:#dc2626;padding:6px 12px;">Cancelar</button>`:''}
+        <button class="btn btn-sm btn-danger" onclick="eliminarCita(${c._idx})" style="padding:6px 12px;"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderProximas(){
+  const citas=get('citas');
+  const hoy=new Date().toISOString().split('T')[0];
+  const proximas=citas
+    .map((c,i)=>({...c,_idx:i}))
+    .filter(c=>c.fecha>=hoy&&(c.estado==='Pendiente'||c.estado==='En Curso'))
+    .sort((a,b)=>(a.fecha+a.hora)<(b.fecha+b.hora)?-1:1)
+    .slice(0,5);
+
+  const el=document.getElementById('proximasCitas');
+  if(!proximas.length){
+    el.innerHTML='<div class="empty-state"><i class="fa-regular fa-calendar"></i><p>No hay citas próximas</p></div>';
+    return;
+  }
+  el.innerHTML=proximas.map(c=>{
+    const badgeCls=c.estado==='Pendiente'?'pending':'in-progress';
+    const fechaFmt=new Date(c.fecha+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+    return `<div class="patient">
+      <div>
+        <strong>${c.paciente}</strong><br>
+        <small>${c.motivo} · ${fechaFmt} ${c.hora}</small>
+      </div>
+      <span class="status ${badgeCls}">${c.estado}</span>
+    </div>`;
+  }).join('');
+}
+
+function exportarCitas(){
+  const citas=get('citas');
+  if(!citas.length){alert('No hay citas para exportar.');return;}
+  const filas=citas.map(c=>[c.paciente,c.motivo,c.fecha,c.hora,c.medico||'—',c.estado,c.notas||''].join(','));
+  const csv='Paciente,Motivo,Fecha,Hora,Médico,Estado,Notas\n'+filas.join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='citas_saludya.csv';
+  a.click();
+}
+
+// ── PACIENTES ──
+function renderPacientes(filtro=''){
+  let usuarios=get('usuarios')||[];
+  if(!Array.isArray(usuarios))usuarios=[];
+  const filtrados=filtro?usuarios.filter(u=>u.nombre.toLowerCase().includes(filtro)||u.email.toLowerCase().includes(filtro)):usuarios;
+  const el=document.getElementById('listaPacientes');
+  if(!filtrados.length){
+    el.innerHTML='<div class="empty-state panel" style="padding:30px;"><i class="fa-solid fa-user-slash" style="font-size:40px;color:#94a3b8;display:block;margin-bottom:10px;"></i><p style="color:#94a3b8;">No se encontraron pacientes</p></div>';
+    return;
+  }
+  el.innerHTML=filtrados.map(u=>`
+    <div class="paciente-item">
+      <div class="paciente-info">
+        <strong>${u.nombre}</strong>
+        <small>${u.email} · 📞 ${u.telefono}</small>
+      </div>
+      <button class="btn btn-sm" onclick="agendarDesdePaciente('${u.nombre.replace(/'/g,"\\'")}')">
+        <i class="fa-solid fa-calendar-plus"></i> Cita
+      </button>
+    </div>`).join('');
+}
+
+function buscarPaciente(){
+  const q=document.getElementById('searchPaciente').value.toLowerCase();
+  renderPacientes(q);
+}
+
+function agendarDesdePaciente(nombre){
+  abrirModalCita();
+  setTimeout(()=>{document.getElementById('citaPaciente').value=nombre;},50);
+}
+
+// ── INIT ──
+document.getElementById('modalCita').addEventListener('click',function(e){
+  if(e.target===this) cerrarModal();
+});
+
+(function init(){
+  const usuario=get('usuarioActivo');
+  if(usuario&&usuario.nombre){
+    iniciarDash(usuario);
+  }
+})();
+</script>
+</body>
+</html>
